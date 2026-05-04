@@ -1,19 +1,25 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Montserrat:wght@100;200;300;400;500;600;700;800;900&family=Inter:wght@300;400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@100..900&family=Mr+Dafoe&family=Space+Grotesk:wght@300..700&display=swap');
 @import "tailwindcss";
 
 @theme {
   --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Cormorant Garamond", serif;
-  --font-body: "Inter", sans-serif;
+  --font-display: "Bebas Neue", sans-serif;
+  --font-body: "Montserrat", sans-serif;
+  --font-accent: "Mr Dafoe", cursive;
+  --font-tech: "Space Grotesk", sans-serif;
   
-  --color-gold: #D4AF37;
-  --color-gold-light: #F9E29B;
-  --color-gold-dark: #A67C00;
-  --color-luxury-black: #050505;
-  --color-luxury-cream: #F5F2ED;
+  --color-paradise-blue: #00D2FF;
+  --color-paradise-pink: #FF00E5;
+  --color-paradise-white: #FFFFFF;
+  --color-paradise-bg: #F8FAFC;
+  --color-paradise-dark: #0F172A;
 }
 
 @utility text-outline {
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
+  -webkit-text-stroke: 1.5px currentColor;
   color: transparent;
+}
+
+@utility bg-paradise-gradient {
+  background: linear-gradient(135deg, var(--color-paradise-blue) 0%, var(--color-paradise-pink) 100%);
 }

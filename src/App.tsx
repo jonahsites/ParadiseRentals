@@ -12,7 +12,7 @@ import {
   Menu, X, Star
 } from 'lucide-react';
 
-const LOGO_URL = "https://scontent-lga3-2.cdninstagram.com/v/t51.82787-19/639976399_17996417999914369_5839506053870583159_n.jpg?cb=8438d1d6-89aba764&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_cat=101&_nc_oc=Q6cZ2gFAjA_qovEmA_B-zTtOfNHGPEJ8N8jPN34E4hyjtSNbgsQqSkMvngoCr820j7iiu3xKRadhcx8d01Zo-J1vypvm&_nc_ohc=oDNEnA_halEQ7kNvwGeUZcs&_nc_gid=arNAUAqkUdHcuJoWaFF9iQ&edm=AP4sbd4BAAAA&ccb=7-5&oh=00_Af7GkYUI-W6Yc7jkux1F2krMv3Pk7loHtXnM1VINn3t_Sw&oe=69FD206D&_nc_sid=7a9f4b";
+const LOGO_URL = "https://scontent-lga3-3.cdninstagram.com/v/t51.82787-19/613565078_18006989093833230_2450913636284998614_n.jpg?cb=8438d1d6-89aba764&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby44MDAuYzIifQ&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_cat=106&_nc_oc=Q6cZ2gGO9g3UkujbI23jqJg9CV2q9X6YZf8M4c8MffB554zvfVKiBwwNXNwu42j70FMkEHPlrg2XOd-8DzU-WMW9y40I&_nc_ohc=qxG31ghNLJkQ7kNvwEOBWpM&_nc_gid=l-MIWK61l1xYFcdAgYeOzg&edm=AP4sbd4BAAAA&ccb=7-5&oh=00_Af5T3D9qwoc_fEdLdhm5AjKkIyR2wsTBz7gnK4oUrAWXfg&oe=69FDC069&_nc_sid=7a9f4b";
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -27,46 +27,55 @@ const Navbar = () => {
   }, []);
 
   return (
-    <nav className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${isScrolled ? 'bg-luxury-black/90 backdrop-blur-md py-4' : 'bg-transparent py-8'}`}>
+    <nav className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${isScrolled ? 'bg-paradise-dark/80 backdrop-blur-xl py-4 border-b border-paradise-pink/20' : 'bg-transparent py-8'}`}>
       <div className="max-w-[1600px] mx-auto px-6 md:px-12 flex justify-between items-center">
-        <div className="flex items-center gap-3">
-          <img src={LOGO_URL} alt="Ege Rentals" className="w-12 h-12 rounded-full border border-gold/30" />
+        <div className="flex items-center gap-4">
+          <div className="relative">
+            <div className="absolute inset-0 bg-paradise-pink blur-lg opacity-40 rounded-full animate-pulse"></div>
+            <img src={LOGO_URL} alt="Paradise Rentals" className="w-14 h-14 rounded-full border-2 border-paradise-blue/50 relative z-10" />
+          </div>
           <div className="flex flex-col">
-            <span className="text-white font-sans font-bold tracking-[0.3em] uppercase text-sm leading-none">EGE RENTALS</span>
-            <span className="text-gold text-[10px] tracking-[0.2em] uppercase mt-1">Exotic Rental Co.</span>
+            <span className="text-white font-display font-black tracking-widest uppercase text-2xl leading-none">PARADISE</span>
+            <span className="text-paradise-pink font-accent text-lg -mt-2 ml-1 drop-shadow-sm">Rentals</span>
           </div>
         </div>
 
-        <div className="hidden md:flex items-center gap-10">
-          {['The Fleet', 'Services', 'Locations', 'Mandatory Info'].map((item) => (
-            <a key={item} href={`#${item.toLowerCase().replace(' ', '-')}`} className="text-white/60 hover:text-gold transition-colors text-[10px] uppercase tracking-[0.3em] font-medium">
+        <div className="hidden lg:flex items-center gap-10">
+          {['The Fleet', 'Services', 'Locations', 'Booking'].map((item) => (
+            <a key={item} href={`#${item.toLowerCase().replace(' ', '-')}`} className="text-white font-tech text-[11px] uppercase tracking-[0.3em] font-bold hover:text-paradise-blue transition-all relative group">
               {item}
+              <span className="absolute -bottom-1 left-0 w-0 h-px bg-paradise-pink group-hover:w-full transition-all duration-300 shadow-[0_0_8px_var(--color-paradise-pink)]"></span>
             </a>
           ))}
-          <button className="px-6 py-2 border border-gold/50 text-gold text-[10px] uppercase tracking-[0.2em] hover:bg-gold hover:text-black transition-all">
-            Quick Deal
-          </button>
+          <a href="tel:6043887509" className="px-6 py-2.5 bg-paradise-gradient text-white text-sm font-display tracking-[0.2em] rounded-full hover:scale-105 transition-all shadow-[0_0_20px_rgba(255,0,229,0.3)]">
+            Book Now
+          </a>
         </div>
 
-        <button className="md:hidden text-white" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
-          {mobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
+        <button className="lg:hidden text-white p-2" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+          {mobileMenuOpen ? <X size={32} /> : <Menu size={32} />}
         </button>
       </div>
 
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div 
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-luxury-black border-b border-gold/10 overflow-hidden"
+            initial={{ opacity: 0, x: 100 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: 100 }}
+            className="fixed inset-0 top-[88px] bg-paradise-dark z-50 p-8"
           >
-            <div className="flex flex-col p-8 gap-6">
-              {['The Fleet', 'Services', 'Locations', 'Mandatory Info'].map((item) => (
-                <a key={item} href={`#${item.toLowerCase().replace(' ', '-')}`} className="text-white font-sans text-xl tracking-widest uppercase" onClick={() => setMobileMenuOpen(false)}>
+            <div className="flex flex-col gap-8">
+              {['The Fleet', 'Services', 'Locations', 'Policy'].map((item) => (
+                <a key={item} href={`#${item.toLowerCase().replace(' ', '-')}`} className="text-4xl font-display font-black text-white italic hover:text-paradise-blue transition-colors" onClick={() => setMobileMenuOpen(false)}>
                   {item}
                 </a>
               ))}
+              <div className="mt-8 pt-8 border-t border-white/5">
+                <span className="text-paradise-pink text-xs uppercase tracking-[0.5em] block mb-4 font-bold">Contact Us</span>
+                <p className="text-white text-2xl font-bold mb-2">604-388-7509</p>
+                <p className="text-white/60">Vancouver BC 📍</p>
+              </div>
             </div>
           </motion.div>
         )}
@@ -76,109 +85,137 @@ const Navbar = () => {
 };
 
 const Hero = () => (
-  <section className="relative h-screen min-h-[800px] w-full flex flex-col items-center justify-center overflow-hidden px-8 font-serif bg-[#0a0a0a]">
-    <div className="absolute inset-0 z-0">
-      <img src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&q=80&w=2670" className="w-full h-full object-cover opacity-30 grayscale" alt="Luxury Automotive" />
-      <div className="absolute inset-0 bg-radial-[at_50%_50%] from-transparent via-black/40 to-black" />
+  <section className="relative h-screen min-h-[850px] w-full flex flex-col items-center justify-center overflow-hidden font-sans bg-paradise-dark">
+    {/* Grid Background Effect */}
+    <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"></div>
+    
+    <div className="absolute inset-0 z-0 overflow-hidden">
+      <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&q=80&w=2670" className="w-full h-full object-cover opacity-40 scale-110 blur-[2px]" alt="Luxury Supercar" />
+      <div className="absolute inset-0 bg-gradient-to-t from-paradise-dark via-paradise-dark/20 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-r from-paradise-dark/80 via-transparent to-paradise-dark/80" />
     </div>
-    <div className="relative z-10 w-full max-w-7xl mx-auto flex flex-col items-center text-center">
-      <motion.span 
-        initial={{ y: 20, opacity: 0 }} 
-        whileInView={{ y: 0, opacity: 1 }} 
-        transition={{ duration: 0.8 }}
-        className="text-[10px] font-sans font-bold tracking-[0.8em] text-[#C5A47E] uppercase mb-8"
-      >
-        Elite Registry Protocol 0.1
-      </motion.span>
-      <motion.h1 
-        initial={{ scale: 0.9, opacity: 0 }} 
-        whileInView={{ scale: 1, opacity: 1 }} 
-        transition={{ duration: 1, ease: "easeOut" }}
-        className="text-[14vw] md:text-[8vw] font-black italic tracking-tighter leading-[0.8] text-white uppercase mb-12"
-      >
-        EGE <br /> <span className="text-outline">RENTALS</span>
-      </motion.h1>
+
+    <div className="relative z-10 w-full max-w-7xl mx-auto flex flex-col items-center text-center px-6">
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.5, duration: 0.8 }}
+        initial={{ y: 20, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 1 }}
+        className="mb-6 flex items-center gap-4"
       >
-        <button className="px-16 py-6 bg-[#C5A47E] text-black font-sans font-black uppercase text-xs tracking-[0.4em] rounded-sm transition-all hover:scale-105 hover:bg-[#DBC1A2] active:scale-95 shadow-[0_0_50px_rgba(197,164,126,0.2)]">
-          Inquiry Open
+        <span className="h-px w-12 bg-paradise-blue"></span>
+        <span className="text-[12px] font-bold tracking-[0.8em] text-paradise-blue uppercase">Vancouver's Premier Registry</span>
+        <span className="h-px w-12 bg-paradise-blue"></span>
+      </motion.div>
+
+      <motion.div
+        initial={{ scale: 0.8, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ duration: 1.2, ease: "easeOut" }}
+        className="relative mb-12"
+      >
+        <h1 className="text-[18vw] lg:text-[12vw] font-display font-black italic tracking-tighter leading-none text-white uppercase select-none">
+          PARADISE
+          <span className="block text-outline text-paradise-pink drop-shadow-[0_0_15px_rgba(255,0,229,0.5)]">RENTALS</span>
+        </h1>
+        <div className="absolute -top-10 -right-20 hidden lg:block rotate-12">
+            <span className="px-6 py-2 bg-paradise-pink text-white font-black text-sm uppercase skew-x-[-20deg] shadow-[5px_5px_0_var(--color-paradise-blue)]">EST 2024</span>
+        </div>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.8, duration: 0.8 }}
+        className="flex flex-col md:flex-row gap-6 items-center"
+      >
+        <button className="px-12 py-5 bg-paradise-gradient text-white font-display text-lg tracking-[0.2em] rounded-lg transition-all hover:scale-110 hover:shadow-[0_0_40px_rgba(255,0,229,0.5)] active:scale-95 shadow-[0_10px_40px_rgba(0,210,255,0.2)]">
+          Explore the Fleet
         </button>
+        <div className="flex flex-col items-start px-8 py-4 bg-white/5 backdrop-blur-md border border-white/10 rounded-xl">
+           <span className="text-paradise-blue text-[10px] font-bold font-tech uppercase tracking-[0.2em] mb-1">Direct Hotline</span>
+           <span className="text-white text-xl font-display tracking-widest">604-388-7509</span>
+        </div>
       </motion.div>
     </div>
     
-    <div className="absolute bottom-12 left-1/2 -translate-x-1/2 z-20">
+    <div className="absolute bottom-12 left-1/2 -translate-x-1/2 z-20 hidden md:block">
       <motion.div 
-        animate={{ y: [0, 10, 0] }}
-        transition={{ duration: 2, repeat: Infinity }}
-        className="w-px h-12 bg-gradient-to-b from-[#C5A47E] to-transparent opacity-40"
-      />
+        animate={{ y: [0, 15, 0], opacity: [0.3, 1, 0.3] }}
+        transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+        className="flex flex-col items-center gap-2"
+      >
+        <span className="text-[10px] text-white/40 uppercase tracking-[0.5em] font-medium">Scroll to Cruise</span>
+        <div className="w-[1px] h-16 bg-gradient-to-b from-paradise-blue to-transparent" />
+      </motion.div>
     </div>
   </section>
 );
 
-const StatsSection = () => (
-  <section className="py-24 bg-luxury-black border-y border-white/5">
-    <div className="max-w-[1400px] mx-auto px-6 md:px-12 grid grid-cols-2 md:grid-cols-4 gap-12">
-      {[
-        { label: "Followers", value: "1,687+", icon: <Instagram size={20} /> },
-        { label: "Luxury States", value: "4 Locations", icon: <MapPin size={20} /> },
-        { label: "Premium Fleet", value: "Exotic & Economy", icon: <Car size={20} /> },
-        { label: "Support", value: "24/7 Dedicated", icon: <Shield size={20} /> }
-      ].map((stat, i) => (
-        <div key={i} className="flex flex-col items-center text-center">
-          <div className="text-gold mb-4 opacity-50">{stat.icon}</div>
-          <span className="text-white text-3xl font-serif mb-1 italic">{stat.value}</span>
-          <span className="text-white/30 text-[10px] uppercase tracking-[0.3em]">{stat.label}</span>
-        </div>
-      ))}
+const ServicesSection = () => (
+  <section id="services" className="py-24 bg-paradise-dark relative border-y border-white/5">
+    <div className="max-w-[1400px] mx-auto px-6 md:px-12">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+        {[
+          { title: "Chauffeur", icon: <Shield size={32} />, desc: "Professional executive transport service." },
+          { title: "Weddings", icon: <Star size={32} />, desc: "Elegance for your most memorable day." },
+          { title: "Music Videos", icon: <Zap size={32} />, desc: "The perfect prop for your production." }
+        ].map((service, i) => (
+          <div key={i} className="group p-10 bg-white/2 border border-white/10 rounded-2xl hover:border-paradise-blue/50 hover:bg-white/5 transition-all">
+             <div className="text-paradise-blue mb-6 group-hover:scale-110 group-hover:text-paradise-pink transition-all duration-500">
+                {service.icon}
+             </div>
+             <h3 className="text-2xl font-display font-black text-white italic mb-4 uppercase">{service.title}</h3>
+             <p className="text-white/50 leading-relaxed font-body">{service.desc}</p>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 );
 
 const FeatureGrid = () => {
   const cars = [
-    { name: "Phantom Series", category: "Rolls Royce", img: "https://images.unsplash.com/photo-1631214499520-7a14d0a89e82?auto=format&fit=crop&q=80&w=600" },
-    { name: "Aventador S", category: "Lamborghini", img: "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&q=80&w=600" },
-    { name: "911 Turbo S", category: "Porsche", img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=600" },
-    { name: "G63 AMG", category: "Mercedes", img: "https://images.unsplash.com/photo-1520031441872-265ec1765879?auto=format&fit=crop&q=80&w=600" }
+    { name: "Cullinan", category: "Rolls Royce", img: "https://images.unsplash.com/photo-1631214499520-7a14d0a89e82?auto=format&fit=crop&q=80&w=800" },
+    { name: "Huracán EVO", category: "Lamborghini", img: "https://images.unsplash.com/photo-1621135802920-133df287f89c?auto=format&fit=crop&q=80&w=800" },
+    { name: "718 Spyder", category: "Porsche", img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=800" },
+    { name: "Range Rover", category: "Autobiography", img: "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&q=80&w=800" }
   ];
 
   return (
-    <section id="the-fleet" className="py-32 bg-luxury-black px-6 md:px-12">
+    <section id="the-fleet" className="py-32 bg-paradise-dark px-6 md:px-12 relative">
       <div className="max-w-[1600px] mx-auto">
-        <div className="flex flex-col md:flex-row justify-between items-end mb-20">
+        <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-20 gap-8">
           <div className="max-w-2xl">
-            <span className="text-gold text-xs uppercase tracking-[0.6em] mb-4 block">The Collection</span>
-            <h2 className="text-6xl md:text-8xl font-serif italic text-white tracking-tight leading-none mb-6">Masterpieces in <span className="text-gold">Motion</span></h2>
-            <p className="text-white/40 text-sm md:text-base leading-relaxed tracking-wide">
-              From high-performance supercars to sophisticated luxury sedans, our fleet is curated for those who demand the absolute best in automotive engineering and style.
+            <span className="text-paradise-pink text-xs uppercase tracking-[0.6em] font-bold mb-4 block underline decoration-paradise-blue underline-offset-8">Curated Registry</span>
+            <h2 className="text-6xl md:text-8xl font-display font-black italic text-white tracking-tighter leading-none mb-6">
+              THE <span className="text-paradise-blue">FLEET</span>
+            </h2>
+            <p className="text-white/50 text-sm md:text-lg leading-relaxed tracking-wide font-body max-w-xl">
+              From elite exotic icons to daily luxury drivers. We provide the soundtrack for the Vancouver lifestyle.
             </p>
           </div>
-          <button className="hidden md:flex items-center gap-4 text-white hover:text-gold transition-all group mt-8 md:mt-0">
-            <span className="text-[10px] uppercase tracking-[0.4em] font-bold">View Inventory</span>
-            <ArrowRight size={16} className="group-hover:translate-x-2 transition-transform" />
+          <button className="flex items-center gap-4 text-paradise-pink hover:text-paradise-blue transition-all group px-8 py-4 border border-paradise-pink/30 rounded-xl hover:border-paradise-blue">
+            <span className="text-[12px] uppercase tracking-[0.4em] font-black italic">Full Inventory</span>
+            <ArrowRight size={20} className="group-hover:translate-x-2 transition-transform" />
           </button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {cars.map((car, i) => (
             <motion.div 
               key={i}
-              whileHover={{ y: -10 }}
-              className="relative group aspect-[4/5] overflow-hidden bg-white/5 border border-white/5 cursor-pointer"
+              whileHover={{ y: -15 }}
+              className="relative group aspect-[3/4] overflow-hidden rounded-2xl bg-white/5 border border-white/10 cursor-pointer"
             >
-              <img src={car.img} alt={car.name} className="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-1000" />
-              <div className="absolute inset-0 bg-gradient-to-t from-luxury-black via-transparent to-transparent opacity-80" />
-              <div className="absolute bottom-8 left-8 right-8 flex justify-between items-end">
+              <img src={car.img} alt={car.name} className="w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" />
+              <div className="absolute inset-0 bg-gradient-to-t from-paradise-dark via-transparent to-transparent opacity-90" />
+              <div className="absolute bottom-10 left-10 right-10 flex justify-between items-end">
                 <div className="flex flex-col">
-                  <span className="text-gold text-[10px] uppercase tracking-[0.5em] mb-1">{car.category}</span>
-                  <span className="text-white text-3xl font-serif italic tracking-tight">{car.name}</span>
+                  <span className="text-paradise-blue text-[10px] font-black uppercase tracking-[0.5em] mb-2">{car.category}</span>
+                  <span className="text-white text-3xl font-display font-black italic tracking-tighter uppercase">{car.name}</span>
                 </div>
-                <div className="w-12 h-12 flex items-center justify-center border border-white/20 group-hover:border-gold group-hover:bg-gold group-hover:text-black transition-all">
-                  <ChevronRight size={20} />
+                <div className="w-14 h-14 rounded-full flex items-center justify-center border border-white/20 group-hover:border-paradise-pink group-hover:bg-paradise-pink group-hover:text-white transition-all shadow-xl backdrop-blur-sm">
+                  <ChevronRight size={28} />
                 </div>
               </div>
             </motion.div>
@@ -190,41 +227,47 @@ const FeatureGrid = () => {
 };
 
 const ImportantInfo = () => (
-  <section id="mandatory-info" className="py-32 bg-white px-6 md:px-12">
+  <section id="policy" className="py-32 bg-paradise-white px-6 md:px-12 relative">
     <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-24 items-center">
       <div className="relative">
-        <div className="absolute -top-12 -left-12 w-64 h-64 bg-gold/10 rounded-full blur-3xl z-0" />
-        <img 
-          src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&q=80&w=2670" 
-          className="relative z-10 w-full h-[600px] object-cover shadow-2xl skew-y-2 grayscale hover:grayscale-0 transition-all duration-700" 
-          alt="Luxury Details"
-        />
-        <div className="absolute -bottom-8 -right-8 bg-black p-12 text-white z-20 shadow-xl hidden lg:block">
-           <span className="text-gold text-xs uppercase tracking-[0.4em] mb-4 block">Requirements</span>
-           <h3 className="text-4xl font-serif italic leading-none mb-4">Mandatory Policy</h3>
-           <p className="text-white/40 text-[10px] uppercase tracking-widest font-medium">Established 2024 // EGE PRESTIGE</p>
+        <div className="absolute -top-10 -left-10 w-64 h-64 bg-paradise-blue/20 rounded-full blur-3xl z-0" />
+        <div className="absolute -bottom-10 -right-10 w-48 h-48 bg-paradise-pink/20 rounded-full blur-3xl z-0" />
+        <div className="relative z-10 p-2 bg-gradient-to-br from-paradise-blue to-paradise-pink rounded-[40px] shadow-2xl">
+          <img 
+            src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&q=80&w=2670" 
+            className="w-full h-[650px] object-cover rounded-[36px]" 
+            alt="Paradise Fleet Details"
+          />
+        </div>
+        <div className="absolute -bottom-10 left-10 bg-paradise-dark p-10 text-white z-20 shadow-2xl rounded-2xl hidden lg:block border border-paradise-pink/30">
+           <span className="text-paradise-blue text-[10px] font-black uppercase tracking-[0.4em] mb-4 block">Our Promise</span>
+           <h3 className="text-4xl font-display font-black italic leading-none mb-6">GOLD <br /><span className="text-paradise-pink">STANDARD.</span></h3>
+           <p className="text-white/40 text-[10px] uppercase tracking-[0.3em] font-bold">Paradise Vancouver // BC 📍</p>
         </div>
       </div>
 
       <div className="flex flex-col gap-12">
         <div className="flex flex-col">
-          <span className="text-gold text-xs uppercase tracking-[0.6em] mb-4 block">Policy & Ethics</span>
-          <h2 className="text-5xl md:text-7xl font-sans font-black tracking-tighter leading-none mb-8">SECURE <br /><span className="text-gold">EXPERIENCE.</span></h2>
-          <p className="text-black/60 leading-relaxed font-body">Our commitment to safety and excellence ensures every rental meets the highest standards of security. We maintain a zero-compromise policy on our vehicles' integrity.</p>
+          <span className="text-paradise-pink text-xs uppercase tracking-[0.6em] font-black mb-6 block">Rental Tiers</span>
+          <h2 className="text-6xl md:text-8xl font-display font-black tracking-tighter leading-[0.9] text-paradise-dark italic mb-8 uppercase">
+            YOUR <br /><span className="text-paradise-blue">TIMELINE.</span>
+          </h2>
+          <p className="text-paradise-dark/70 text-lg leading-relaxed font-body font-medium">
+             Tailored rental protocols designed to fit your unique schedule. Whether it's a day trip or a monthly residence.
+          </p>
         </div>
 
-        <div className="grid gap-8">
+        <div className="grid gap-6">
           {[
-            { title: "Insurance Compliance", desc: "Valid insurance coverage is strictly mandatory for all luxury and exotic rentals.", icon: <ShieldCheck size={24} className="text-gold" /> },
-            { title: "Security Deposit", desc: "A standard security deposit is required to guarantee vehicle protection.", icon: <Shield size={24} className="text-gold" /> },
-            { title: "Rental Options", desc: "Discover our diverse range of Luxury & Economy rentals tailored to you.", icon: <Gem size={24} className="text-gold" /> },
-            { title: "Flexible Deals", desc: "Experience daily, weekly, or monthly arrangements at competitive rates.", icon: <Zap size={24} className="text-gold" /> }
+            { title: "Day-to-Day", desc: "For those immediate moments of luxury and performance pulse.", color: "bg-paradise-blue" },
+            { title: "Weekly & Bi-Weekly", desc: "Extended business or leisure arrangements with premium rates.", color: "bg-paradise-pink" },
+            { title: "Monthly Registry", desc: "Long-term bespoke automotive companionship in the city.", color: "bg-paradise-dark" },
           ].map((item, i) => (
-            <div key={i} className="flex gap-6 group hover:bg-gold/5 p-6 transition-colors rounded-xl border border-transparent hover:border-gold/10">
-              <div className="mt-1">{item.icon}</div>
+            <div key={i} className="flex gap-6 group bg-paradise-bg p-8 transition-all rounded-3xl border-2 border-transparent hover:border-paradise-blue/20">
+              <div className={`w-3 h-12 rounded-full shrink-0 ${item.color} group-hover:scale-y-125 transition-transform`} />
               <div className="flex flex-col gap-1">
-                <span className="text-lg font-bold uppercase tracking-tight text-black">{item.title}</span>
-                <p className="text-black/50 text-sm leading-relaxed">{item.desc}</p>
+                <span className="text-xl font-display font-black uppercase tracking-tight text-paradise-dark italic">{item.title}</span>
+                <p className="text-paradise-dark/50 text-sm leading-relaxed font-body font-semibold">{item.desc}</p>
               </div>
             </div>
           ))}
@@ -234,94 +277,74 @@ const ImportantInfo = () => (
   </section>
 );
 
-const LocationsSection = () => (
-  <section id="locations" className="py-32 bg-luxury-black px-6 md:px-12 relative overflow-hidden">
-    <div className="absolute top-0 right-0 w-1/2 h-full opacity-5 pointer-events-none">
-       <Map className="w-full h-full scale-150" />
-    </div>
-    
-    <div className="max-w-[1600px] mx-auto">
-      <div className="text-center mb-24">
-        <span className="text-gold text-xs uppercase tracking-[0.6em] mb-4 block">Continental Presence</span>
-        <h2 className="text-7xl md:text-9xl font-serif italic text-white leading-none">SERVICE <span className="text-white/20">ZONES.</span></h2>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-        {['New York', 'New Jersey', 'Connecticut', 'Florida'].map((state, i) => (
-          <motion.div 
-            key={i}
-            whileHover={{ scale: 1.05 }}
-            className="p-12 border border-white/5 bg-white/2 flex flex-col items-center text-center group hover:border-gold/30 transition-all"
-          >
-            <MapPin size={32} className="text-gold/30 group-hover:text-gold transition-colors mb-8" />
-            <span className="text-white text-3xl font-serif italic mb-4">{state}</span>
-            <p className="text-white/30 text-[10px] uppercase tracking-[0.3em] group-hover:text-gold/50 transition-colors">Fully Operational 24/7</p>
-          </motion.div>
-        ))}
-      </div>
-    </div>
-  </section>
-);
-
 const Footer = () => (
-  <footer className="pt-32 pb-12 bg-luxury-black text-white px-6 md:px-12">
-    <div className="max-w-[1600px] mx-auto">
-      <div className="grid md:grid-cols-12 gap-16 pb-24 border-b border-white/5">
-        <div className="md:col-span-4 flex flex-col gap-8">
-          <div className="flex items-center gap-3">
-            <img src={LOGO_URL} alt="Ege Rentals" className="w-16 h-16 rounded-full border border-gold/30" />
+  <footer id="booking" className="pt-32 pb-12 bg-paradise-dark text-white px-6 md:px-12 relative">
+    <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-paradise-pink/30 to-transparent"></div>
+    <div className="max-w-[1600px] mx-auto text-font-body">
+      <div className="grid lg:grid-cols-12 gap-20 pb-24 border-b border-white/5">
+        <div className="lg:col-span-12 flex flex-col items-center text-center gap-10 mb-12">
+            <h2 className="text-5xl md:text-8xl font-display font-black italic tracking-tighter leading-none text-white uppercase">RESERVE YOUR <span className="text-paradise-blue">PARADISE.</span></h2>
+            <div className="flex flex-wrap justify-center gap-8 font-display font-black text-2xl uppercase tracking-tighter">
+                <span className="text-paradise-pink flex items-center gap-2"><div className="w-2 h-2 rounded-full bg-paradise-pink animate-ping"></div>CHAUFFEUR</span>
+                <span className="text-white">WEDDINGS</span>
+                <span className="text-paradise-blue">MUSIC VIDEOS</span>
+            </div>
+        </div>
+
+        <div className="lg:col-span-5 flex flex-col gap-10">
+          <div className="flex items-center gap-4">
+            <img src={LOGO_URL} alt="Paradise" className="w-20 h-20 rounded-full border-2 border-paradise-blue/30" />
             <div className="flex flex-col">
-              <span className="text-white font-sans font-bold tracking-[0.3em] uppercase text-xl leading-none">EGE RENTALS</span>
-              <span className="text-gold text-[10px] tracking-[0.2em] uppercase mt-1">Exotic Rental Company</span>
+              <span className="text-white font-display font-black tracking-widest uppercase text-3xl italic leading-none">PARADISE</span>
+              <span className="text-paradise-pink text-xs tracking-[0.5em] uppercase mt-2 font-bold">VANCOUVER BC 📍</span>
             </div>
           </div>
-          <p className="text-white/40 leading-relaxed font-light max-w-sm">
-            Setting the standard in luxury automotive solutions. From exotic car rentals to premium economy services across the East Coast and Florida.
+          <p className="text-white/40 leading-relaxed font-medium max-w-md text-lg">
+            Setting the elite standard for Vancouver's premium automotive rental scene. Day-to-day, weekly, and monthly solutions.
           </p>
-          <div className="flex gap-4">
-             <div className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-gold hover:text-black transition-all cursor-pointer">
-                <Instagram size={18} />
-             </div>
-             <div className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-gold hover:text-black transition-all cursor-pointer">
-                <Phone size={18} />
-             </div>
+          <div className="flex gap-6">
+             {[
+               { icon: <Instagram size={24} />, link: "#" },
+               { icon: <Phone size={24} />, link: "tel:6043887509" },
+               { icon: <MapPin size={24} />, link: "#" }
+             ].map((social, i) => (
+               <a key={i} href={social.link} className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-paradise-gradient hover:border-white/20 transition-all cursor-pointer shadow-lg">
+                  {social.icon}
+               </a>
+             ))}
           </div>
         </div>
 
-        <div className="md:col-span-2 flex flex-col gap-8">
-          <span className="text-xs uppercase tracking-[0.4em] font-bold text-gold">Navigation</span>
-          <div className="flex flex-col gap-4">
-            {['The Fleet', 'Services', 'Locations', 'Booking'].map(item => (
-              <a key={item} href="#" className="text-white/40 hover:text-white transition-colors text-sm font-light italic">{item}</a>
+        <div className="lg:col-span-3 flex flex-col gap-10">
+          <span className="text-xs uppercase tracking-[0.5em] font-black text-paradise-blue">Protocol</span>
+          <div className="flex flex-col gap-6">
+            {['The Fleet', 'Rental Info', 'Chauffeur Service', 'Contact Registry'].map(item => (
+              <a key={item} href="#" className="text-white/60 hover:text-paradise-pink transition-all text-lg font-display font-black italic uppercase tracking-tighter">{item}</a>
             ))}
           </div>
         </div>
 
-        <div className="md:col-span-2 flex flex-col gap-8">
-          <span className="text-xs uppercase tracking-[0.4em] font-bold text-gold">Support</span>
+        <div className="lg:col-span-4 flex flex-col gap-10">
+          <span className="text-xs uppercase tracking-[0.5em] font-black text-paradise-pink">Hotline Enquiry</span>
+          <p className="text-white/40 leading-relaxed">Direct line for immediate inquiry and bespoke booking.</p>
           <div className="flex flex-col gap-4">
-            {['Insurance Policy', 'Security Deposits', 'Privacy', 'Contact'].map(item => (
-              <a key={item} href="#" className="text-white/40 hover:text-white transition-colors text-sm font-light italic">{item}</a>
-            ))}
-          </div>
-        </div>
-
-        <div className="md:col-span-4 flex flex-col gap-8">
-          <span className="text-xs uppercase tracking-[0.4em] font-bold text-gold">Newsletter</span>
-          <p className="text-white/40 text-sm font-light">Join our elite list for monthly deals and fleet updates.</p>
-          <div className="flex flex-col gap-3">
-             <input type="text" placeholder="Email Address" className="bg-white/5 border border-white/10 px-6 py-4 text-sm focus:border-gold outline-none transition-all placeholder:text-white/20" />
-             <button className="w-full py-4 bg-gold text-black font-bold uppercase tracking-widest text-[10px]">Subscribe</button>
+              <a href="tel:6043887509" className="text-5xl font-display font-black italic text-paradise-blue hover:text-paradise-pink transition-colors">604-388-7509</a>
+              <div className="flex items-center gap-4 text-white/30 text-xs font-black uppercase tracking-widest">
+                  <span className="flex items-center gap-2"><div className="w-2 h-2 rounded-full bg-green-500"></div> AVAILABLE 24/7</span>
+              </div>
           </div>
         </div>
       </div>
 
       <div className="pt-12 flex flex-col md:flex-row justify-between items-center gap-8">
-        <span className="text-[10px] text-white/20 uppercase tracking-[0.3em]">© 2024 Ege Rentals Exotic Company. All Rights Reserved.</span>
-        <div className="flex gap-8 items-center opacity-20">
-           <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" className="h-4 grayscale invert" alt="Visa" />
-           <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" className="h-6 grayscale invert" alt="Mastercard" />
-           <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" className="h-5 grayscale invert" alt="Paypal" />
+        <div className="flex flex-col gap-1">
+            <span className="text-[10px] text-white/30 uppercase tracking-[0.4em] font-bold">© 2024 Paradise Rentals Vancouver.</span>
+            <span className="text-[10px] text-white/10 uppercase tracking-[0.2em]">Exotic Registry Protocol BC-604</span>
+        </div>
+        <div className="flex gap-10 items-center opacity-30 brightness-0 invert">
+           <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" className="h-4" alt="Visa" />
+           <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" className="h-6" alt="Mastercard" />
+           <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" className="h-5" alt="Paypal" />
         </div>
       </div>
     </div>
@@ -330,14 +353,13 @@ const Footer = () => (
 
 export default function App() {
   return (
-    <div className="bg-luxury-black min-h-screen selection:bg-gold selection:text-black">
+    <div className="bg-paradise-dark min-h-screen selection:bg-paradise-pink selection:text-white font-body selection:shadow-none">
       <Navbar />
       <main>
         <Hero />
-        <StatsSection />
+        <ServicesSection />
         <FeatureGrid />
         <ImportantInfo />
-        <LocationsSection />
       </main>
       <Footer />
     </div>
